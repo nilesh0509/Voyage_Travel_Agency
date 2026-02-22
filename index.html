@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <title>Voyage | Premium Travel Experiences</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <i class="fas fa-compass"></i>
+            <span>Voyage</span>
+        </div>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <nav id="mainNav">
+            <a href="#home" class="nav-link active" onclick="showSection('home')">Home</a>
+            <a href="#destinations" class="nav-link" onclick="showSection('destinations')">Destinations</a>
+            <a href="#packages" class="nav-link" onclick="showSection('packages')">Packages</a>
+            <a href="#about" class="nav-link" onclick="showSection('about')">About</a>
+            <a href="#contact" class="nav-link" onclick="showSection('contact')">Contact</a>
+            <button class="cta-button" onclick="bookNow()">
+                <i class="fas fa-plane"></i> Book Now
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Section -->
+        <section class="section active" id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Discover Your Next Adventure</h1>
+                    <p>Experience the world's most breathtaking destinations with our curated travel packages. Luxury meets adventure in every journey.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="bookNow()">
+                            <i class="fas fa-calendar-check"></i> Plan Your Trip
+                        </button>
+                        <button class="btn-secondary" onclick="showSection('packages')">
+                            <i class="fas fa-globe-americas"></i> View Packages
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="floating-elements">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-star" style="color: #f59e0b; margin-bottom: 10px;"></i>
+                        <h4>Premium Service</h4>
+                        <p>24/7 Support</p>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-shield-alt" style="color: #10b981; margin-bottom: 10px;"></i>
+                        <h4>Secure Booking</h4>
+                        <p>Money Back Guarantee</p>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-route" style="color: #8b5cf6; margin-bottom: 10px;"></i>
+                        <h4>Custom Itineraries</h4>
+                        <p>Tailored Experiences</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <h3>150+</h3>
+                            <p>Destinations</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-user-friends"></i>
+                        <div>
+                            <h3>5,000+</h3>
+                            <p>Happy Travelers</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <h3>12,000+</h3>
+                            <p>Trips Booked</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <h3>15</h3>
+                            <p>Awards Won</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Section -->
+        <section class="section" id="destinations">
+            <div class="destinations-header">
+                <h2>Explore Top Destinations</h2>
+                <p>Discover the world's most beautiful places with our curated selection of destinations</p>
+                <div class="destination-filter">
+                    <button class="filter-btn active" onclick="filterDestinations('all')">All</button>
+                    <button class="filter-btn" onclick="filterDestinations('beach')">Beaches</button>
+                    <button class="filter-btn" onclick="filterDestinations('mountain')">Mountains</button>
+                    <button class="filter-btn" onclick="filterDestinations('city')">Cities</button>
+                    <button class="filter-btn" onclick="filterDestinations('cultural')">Cultural</button>
+                </div>
+            </div>
+            
+            <div class="destinations-grid">
+                <!-- Europe -->
+                <div class="destination-card" data-category="city cultural">
+                    <div class="destination-image">
+                        <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paris" loading="lazy">
+                        <div class="destination-overlay">
+                            <span class="destination-badge">Europe</span>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3><i class="fas fa-tower-eiffel"></i> Paris, France</h3>
+                        <p>The City of Light, famous for its art, fashion, gastronomy, and culture.</p>
+                        <div class="destination-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>5-7 Days</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Best: Spring</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>₹80,000+</span>
+                            </div>
+                        </div>
+                        <button class="destination-btn" onclick="bookDestination('Paris, France')">
+                            <i class="fas fa-plane"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dubai -->
+                <div class="destination-card" data-category="city">
+                    <div class="destination-image">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dubai" loading="lazy">
+                        <div class="destination-overlay">
+                            <span class="destination-badge">Middle East</span>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3><i class="fas fa-mosque"></i> Dubai, UAE</h3>
+                        <p>Ultra-modern architecture, luxury shopping, and vibrant nightlife scene.</p>
+                        <div class="destination-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>4-6 Days</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Best: Nov-Mar</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>₹60,000+</span>
+                            </div>
+                        </div>
+                        <button class="destination-btn" onclick="bookDestination('Dubai, UAE')">
+                            <i class="fas fa-plane"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thailand -->
+                <div class="destination-card" data-category="beach cultural">
+                    <div class="destination-image">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Thailand" loading="lazy">
+                        <div class="destination-overlay">
+                            <span class="destination-badge">Asia</span>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3><i class="fas fa-umbrella-beach"></i> Phuket, Thailand</h3>
+                        <p>Tropical beaches, ornate temples, and world-renowned street food.</p>
+                        <div class="destination-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>6-8 Days</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Best: Nov-Apr</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>₹70,000+</span>
+                            </div>
+                        </div>
+                        <button class="destination-btn" onclick="bookDestination('Phuket, Thailand')">
+                            <i class="fas fa-plane"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maldives -->
+                <div class="destination-card" data-category="beach">
+                    <div class="destination-image">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maldives" loading="lazy">
+                        <div class="destination-overlay">
+                            <span class="destination-badge">Indian Ocean</span>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3><i class="fas fa-water"></i> Maldives</h3>
+                        <p>Turquoise waters, white-sand beaches, and overwater bungalows.</p>
+                        <div class="destination-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>7-10 Days</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Best: Nov-Apr</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>₹1,00,000+</span>
+                            </div>
+                        </div>
+                        <button class="destination-btn" onclick="bookDestination('Maldives')">
+                            <i class="fas fa-plane"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Switzerland -->
+                <div class="destination-card" data-category="mountain">
+                    <div class="destination-image">
+                        <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Switzerland" loading="lazy">
+                        <div class="destination-overlay">
+                            <span class="destination-badge">Europe</span>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3><i class="fas fa-mountain"></i> Swiss Alps</h3>
+                        <p>Majestic mountains, pristine lakes, and charming alpine villages.</p>
+                        <div class="destination-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>7-10 Days</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Best: Jun-Sep</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>₹1,20,000+</span>
+                            </div>
+                        </div>
+                        <button class="destination-btn" onclick="bookDestination('Swiss Alps')">
+                            <i class="fas fa-plane"></i> Explore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Japan -->
+                <div class="destination-card" data-category="cultural city">
+                    <div class="destination-image">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Japan" loading="lazy">
+                        <div class="destination-overlay">
+                            <span class="destination-badge">Asia</span>
+                            <div class="destination-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3><i class="fas fa-torii-gate"></i> Kyoto, Japan</h3>
+                        <p>Ancient temples, traditional tea houses, and beautiful cherry blossoms.</p>
+                        <div class="destination-details">
+                            <div class="detail">
+                                <i class="fas fa-clock"></i>
+                                <span>8-12 Days</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-sun"></i>
+                                <span>Best: Mar-May</span>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-rupee-sign"></i>
+                                <span>₹90,000+</span>
+                            </div>
+                        </div>
+                        <button class="destination-btn" onclick="bookDestination('Kyoto, Japan')">
+                            <i class="fas fa-plane"></i> Explore
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View More Button -->
+            <div class="view-more">
+                <button class="btn-primary" onclick="showAllDestinations()">
+                    <i class="fas fa-compass"></i> View All 150+ Destinations
+                </button>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section class="section" id="packages">
+            <div class="section-header">
+                <h2>Featured Packages</h2>
+                <p>Handpicked experiences that combine luxury, adventure, and cultural immersion</p>
+            </div>
+            
+            <div class="packages-grid">
+                <!-- Paris Package -->
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paris" loading="lazy">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3><i class="fas fa-tower-eiffel"></i> Paris Romance</h3>
+                            <div class="price">₹80,000</div>
+                        </div>
+                        <p>Experience the city of love with private tours, gourmet dining, and luxury accommodations.</p>
+                        <ul class="package-details">
+                            <li><i class="fas fa-check"></i> 5 Days / 4 Nights</li>
+                            <li><i class="fas fa-check"></i> 4-Star Hotel</li>
+                            <li><i class="fas fa-check"></i> Airport Transfers</li>
+                            <li><i class="fas fa-check"></i> Daily Breakfast</li>
+                        </ul>
+                        <button class="book-btn" onclick="bookPackage('Paris Romance', '₹80,000')">
+                            <i class="fas fa-shopping-cart"></i> Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dubai Package -->
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dubai" loading="lazy">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3><i class="fas fa-mosque"></i> Dubai Luxury</h3>
+                            <div class="price">₹60,000</div>
+                        </div>
+                        <p>Discover opulent shopping, desert safaris, and architectural marvels in Dubai.</p>
+                        <ul class="package-details">
+                            <li><i class="fas fa-check"></i> 4 Days / 3 Nights</li>
+                            <li><i class="fas fa-check"></i> 5-Star Hotel</li>
+                            <li><i class="fas fa-check"></i> Desert Safari</li>
+                            <li><i class="fas fa-check"></i> Burj Khalifa Visit</li>
+                        </ul>
+                        <button class="book-btn" onclick="bookPackage('Dubai Luxury', '₹60,000')">
+                            <i class="fas fa-shopping-cart"></i> Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thailand Package -->
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Thailand" loading="lazy">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3><i class="fas fa-umbrella-beach"></i> Thailand Escape</h3>
+                            <div class="price">₹70,000</div>
+                        </div>
+                        <p>Island hopping, spa treatments, and authentic Thai cuisine await in this tropical paradise.</p>
+                        <ul class="package-details">
+                            <li><i class="fas fa-check"></i> 6 Days / 5 Nights</li>
+                            <li><i class="fas fa-check"></i> Beachfront Villa</li>
+                            <li><i class="fas fa-check"></i> Island Tours</li>
+                            <li><i class="fas fa-check"></i> Spa Package</li>
+                        </ul>
+                        <button class="book-btn" onclick="bookPackage('Thailand Escape', '₹70,000')">
+                            <i class="fas fa-shopping-cart"></i> Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats" id="stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3 data-count="5000">0</h3>
+                        <p>Happy Travelers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 data-count="150">0</h3>
+                        <p>Destinations</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>Customer Support</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 data-count="98">0%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="about-container">
+                <div class="about-header">
+                    <h2>Our Story</h2>
+                    <p>Creating unforgettable travel experiences since 2010</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Welcome to Voyage Travel</h3>
+                        <p>Founded in 2010, Voyage Travel began with a simple mission: to make extraordinary travel experiences accessible to everyone. What started as a small boutique agency has grown into a global travel company, but our core values remain the same.</p>
+                        
+                        <div class="mission-vision">
+                            <div class="mission">
+                                <i class="fas fa-bullseye"></i>
+                                <h4>Our Mission</h4>
+                                <p>To inspire and enable people to explore the world through exceptional travel experiences that create lifelong memories.</p>
+                            </div>
+                            <div class="vision">
+                                <i class="fas fa-eye"></i>
+                                <h4>Our Vision</h4>
+                                <p>To be the world's most trusted and innovative travel company, transforming how people experience and connect with the world.</p>
+                            </div>
+                        </div>
+
+                        <div class="values">
+                            <h4>Our Values</h4>
+                            <div class="values-grid">
+                                <div class="value-item">
+                                    <i class="fas fa-heart"></i>
+                                    <h5>Passion</h5>
+                                    <p>We're passionate about travel and sharing that passion with our clients.</p>
+                                </div>
+                                <div class="value-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <h5>Integrity</h5>
+                                    <p>We operate with honesty and transparency in everything we do.</p>
+                                </div>
+                                <div class="value-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <h5>Innovation</h5>
+                                    <p>We constantly innovate to provide unique and memorable experiences.</p>
+                                </div>
+                                <div class="value-item">
+                                    <i class="fas fa-users"></i>
+                                    <h5>Community</h5>
+                                    <p>We support local communities and promote sustainable tourism.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-image">
+                        <img src="https://media.istockphoto.com/id/514325191/photo/teamwork-makes-the-dream-work.jpg?s=612x612&w=0&k=20&c=R-o4dELulfT4Ztp_r3b4CE8zt8629zwydoTHpEw-bK4=" alt="Our Team" loading="lazy">
+                        <div class="experience-badge">
+                            <div class="years">15+</div>
+                            <div class="text">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div class="team-section">
+                    <h3>Meet Our Team</h3>
+                    <p>Our team of travel experts and destination specialists</p>
+                    
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Chen">
+                            <h4>Sarah Chen</h4>
+                            <p class="role">CEO & Founder</p>
+                            <p>20+ years in travel industry</p>
+                            <div class="social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Michael Rodriguez">
+                            <h4>Michael Rodriguez</h4>
+                            <p class="role">Head of Operations</p>
+                            <p>15 years of experience</p>
+                            <div class="social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://d28wu8o6itv89t.cloudfront.net/images/NitaAmbanijpg-1709202868483.jpeg" alt="Priya Sharma">
+                            <h4>Priya Sharma</h4>
+                            <p class="role">Travel Consultant</p>
+                            <p>Specializes in Asia tours</p>
+                            <div class="social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="David Kim">
+                            <h4>David Kim</h4>
+                            <p class="role">Destination Expert</p>
+                            <p>European tours specialist</p>
+                            <div class="social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Awards & Recognition -->
+                <div class="awards-section">
+                    <h3>Awards & Recognition</h3>
+                    <div class="awards-grid">
+                        <div class="award">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Best Travel Agency 2023</h4>
+                            <p>Travel Excellence Awards</p>
+                        </div>
+                        <div class="award">
+                            <i class="fas fa-award"></i>
+                            <h4>Customer Choice Award</h4>
+                            <p>World Travel Awards</p>
+                        </div>
+                        <div class="award">
+                            <i class="fas fa-star"></i>
+                            <h4>5-Star Rating</h4>
+                            <p>Trustpilot Reviews</p>
+                        </div>
+                        <div class="award">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Eco-Tourism Leader</h4>
+                            <p>Sustainable Travel Awards</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <div class="contact-form">
+                        <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 2rem;">Plan Your Journey</h2>
+                        <div class="form-group">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactDestination">Destination Interest</label>
+                            <input type="text" id="contactDestination" placeholder="Where do you want to go?">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Tell us about your dream vacation..." required></textarea>
+                        </div>
+                        <button class="submit-btn" onclick="sendMsg()">
+                            <i class="fas fa-paper-plane"></i> Send Inquiry
+                        </button>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>info@voyagetravel.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Mon - Sun: 9:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>123 Travel Street, Rohini, Delhi, India 110110</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="map-section">
+                    <h3>Find Us Here</h3>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Interactive Map Location</p>
+                        <small>Travel Street, Rohini, Delhi, India</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Voyage Travel</h4>
+                <p>Creating unforgettable travel experiences since 2010. Luxury, adventure, and authentic cultural immersion.</p>
+                <div class="newsletter">
+                    <input type="email" id="newsletterEmail" placeholder="Your email" class="newsletter-input">
+                    <button class="cta-button newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('destinations')">Destinations</a></li>
+                    <li><a href="#" onclick="showSection('packages')">Packages</a></li>
+                    <li><a href="#" onclick="showSection('about')">About Us</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Luxury Travel</a></li>
+                    <li><a href="#">Adventure Tours</a></li>
+                    <li><a href="#">Honeymoon Packages</a></li>
+                    <li><a href="#">Group Travel</a></li>
+                    <li><a href="#">Custom Itineraries</a></li>
+                    <li><a href="#">Flight Booking</a></li>
+                    <li><a href="#">Hotel Reservations</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Popular Destinations</h4>
+                <ul>
+                    <li><a href="#" onclick="bookDestination('Paris, France')">Paris, France</a></li>
+                    <li><a href="#" onclick="bookDestination('Dubai, UAE')">Dubai, UAE</a></li>
+                    <li><a href="#" onclick="bookDestination('Phuket, Thailand')">Phuket, Thailand</a></li>
+                    <li><a href="#" onclick="bookDestination('Maldives')">Maldives</a></li>
+                    <li><a href="#" onclick="bookDestination('Swiss Alps')">Swiss Alps</a></li>
+                    <li><a href="#" onclick="bookDestination('Kyoto, Japan')">Kyoto, Japan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Voyage Travel Agency. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
